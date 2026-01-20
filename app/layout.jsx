@@ -15,9 +15,9 @@ import { StudentsContextProvider } from "@/data/Studentcontextdata";
 import { SchoolScheduleContextProvider } from "@/data/Schedules/SchoolScheduleContext";
 
 export const metadata = {
-  title: "City of Glory",
+  title: "SASS - St Andrews School Software",
   description:
-    "City of God App is a Software for School management, including portal for students, teachers and management. It also includes a platform for online learning, payment and exams.",
+    "SASS is a Software for School management, including portal for students, teachers and management. It also includes a platform for online learning, payment and exams.",
 };
 
 const Rootlayout = ({ children }) => {

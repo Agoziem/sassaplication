@@ -82,8 +82,8 @@ const navList = [
         {
           _id:  uuidv4(),
           name: 'Messages',
-          icon: 'bi bi-calendar2-check',
-          link: '/teachers-portal/attendance',
+          icon: 'bi bi-chat-dots',
+          link: '/teachers-portal/messages',
         },
         {
           _id:  uuidv4(),

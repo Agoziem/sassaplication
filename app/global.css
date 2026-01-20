@@ -3,17 +3,17 @@
 @import url("https://use.typekit.net/oov2wcw.css");
 :root {
   scroll-behavior: smooth;
-  --primary-700: #00173f;
-  --primary: #012970;
-  --primary-600: #00348e;
-  --primary-500: #023a9b;
-  --primary-400: #025eff;
-  --primary-300: #afccff;
-  --secondary-600: #1d33ff;
-  --secondary: #4154f1;
-  --secondary-500: #4154f1;
-  --secondary-400: #9b9bff;
-  --secondary-300: #dfdff3;
+  --primary-700: #0c0c24;
+  --primary: #171846;
+  --primary-600: #262770;
+  --primary-500: #333596;
+  --primary-400: #4244bd;
+  --primary-300: #4d4fd8;
+  --secondary-600: #0a4626;
+  --secondary: #0e6a39;
+  --secondary-500: #16854a;
+  --secondary-400: #15b05d;
+  --secondary-300: #1dcf70;
   --success: #28a745;
   --success-600: #218838;
   --success-500: #2cc94b;
