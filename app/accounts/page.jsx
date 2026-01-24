@@ -68,7 +68,7 @@ const AccountsPage = () => {
   return (
     <section className="py-4 d-flex flex-column align-items-center">
       <div className="d-flex mb-3 align-items-center">
-        <h5>COG Students Card - Front </h5>
+        <h5>SASS Students Card - Front </h5>
 
         <button
           className="btn btn-sm btn-primary ms-5"
