@@ -27,109 +27,27 @@ const ResultForm = ({
       <form onSubmit={handleSubmit}>
         <div className="row mb-3">
           <div className="col-md mx-0 mx-md-3 form-group">
-            <label htmlFor="FirstTest">Resumption Test</label>
+            <label htmlFor="CA">Continuous Assessment (CA)</label>
             <input
-              type="text"
+              type="number"
               className="form-control"
-              id="FirstTest"
-              name="FirstTest"
-              value={studentresult.FirstTest}
+              id="CA"
+              name="CA"
+              value={studentresult.CA}
               onChange={(e) =>
                 setStudentResult({
                   ...studentresult,
-                  FirstTest: e.target.value,
+                  CA: e.target.value,
                 })
               }
+              placeholder="Enter CA score"
             />
           </div>
 
-          <div className=" col-md mx-0 mx-md-3 form-group">
-            <label htmlFor="FirstAss">First Assignment</label>
-            <input
-              type="text"
-              className="form-control"
-              id="FirstAss"
-              name="FirstAss"
-              value={studentresult.FirstAss}
-              onChange={(e) =>
-                setStudentResult({ ...studentresult, FirstAss: e.target.value })
-              }
-            />
-          </div>
-        </div>
-
-        <div className="row mb-3">
-          <div className="col-md  mx-0 mx-md-3 form-group">
-            <label htmlFor="MidTermTest">Mid Term Test</label>
-            <input
-              type="text"
-              className="form-control"
-              id="MidTermTest"
-              name="MidTermTest"
-              value={studentresult.MidTermTest}
-              onChange={(e) =>
-                setStudentResult({
-                  ...studentresult,
-                  MidTermTest: e.target.value,
-                })
-              }
-            />
-          </div>
           <div className="col-md mx-0 mx-md-3 form-group">
-            <label htmlFor="Project">Project</label>
+            <label htmlFor="Exam">Examination</label>
             <input
-              type="text"
-              className="form-control"
-              id="Project"
-              name="Project"
-              value={studentresult.Project}
-              onChange={(e) =>
-                setStudentResult({ ...studentresult, Project: e.target.value })
-              }
-            />
-          </div>
-        </div>
-
-        <div className="row mb-3">
-          <div className="col-md mx-0 mx-md-3 form-group">
-            <label htmlFor="SecondAss">Second Assignment</label>
-            <input
-              type="text"
-              className="form-control"
-              id="SecondAss"
-              name="SecondAss"
-              value={studentresult.SecondAss}
-              onChange={(e) =>
-                setStudentResult({
-                  ...studentresult,
-                  SecondAss: e.target.value,
-                })
-              }
-            />
-          </div>
-          <div className="col-md mx-0 mx-md-3 form-group">
-            <label htmlFor="SecondTest">Second Test</label>
-            <input
-              type="text"
-              className="form-control"
-              id="SecondTest"
-              name="SecondTest"
-              value={studentresult.SecondTest}
-              onChange={(e) =>
-                setStudentResult({
-                  ...studentresult,
-                  SecondTest: e.target.value,
-                })
-              }
-            />
-          </div>
-        </div>
-
-        <div className="row mb-3 align-items-center">
-          <div className="col-md-6 mx-0 mx-md-3 form-group">
-            <label htmlFor="Exam">Exam</label>
-            <input
-              type="text"
+              type="number"
               className="form-control"
               id="Exam"
               name="Exam"
@@ -137,6 +55,7 @@ const ResultForm = ({
               onChange={(e) =>
                 setStudentResult({ ...studentresult, Exam: e.target.value })
               }
+              placeholder="Enter exam score"
             />
           </div>
         </div>

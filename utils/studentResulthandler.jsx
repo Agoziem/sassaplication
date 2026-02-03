@@ -1,19 +1,20 @@
-
-const calculateCA = (student) => {
-  const relevantKeys = ['FirstTest', 'FirstAss', 'MidTermTest', 'Project', 'SecondAss', 'SecondTest'];
-  return relevantKeys.reduce((sum, key) => sum + (isNaN(student[key]) || student[key] === '' ? 0 : parseInt(student[key])), 0);
-};
-
-
 // Function to calculate the total score of each student based on the CA and Exam score
-const calculateTotal = (student, CA) => {
-  if (student['Exam'] === '-' || student['Exam'] === '') {
+const calculateTotal = (student) => {
+  const ca = student['CA'];
+  const exam = student['Exam'];
+  
+  if (exam === '-' || exam === '' || exam === null || exam === undefined) {
     return '-';
-  } else {
-    return Object.keys(student)
-      .filter(key => key.startsWith("Exam"))
-      .reduce((sum, key) => sum + (isNaN(student[key]) ? 0 : parseInt(student[key])), CA);
   }
+  
+  if (ca === '-' || ca === '' || ca === null || ca === undefined) {
+    return '-';
+  }
+  
+  const caValue = isNaN(ca) ? 0 : parseInt(ca);
+  const examValue = isNaN(exam) ? 0 : parseInt(exam);
+  
+  return caValue + examValue;
 };
 
 
@@ -92,14 +93,12 @@ const calculateRemarks = (grade) => {
 
 // Function to calculate student results
 const calculateStudentResults = (data) => {
-  if (!data) return students;
+  if (!data) return [];
   data.forEach(student => {
-    const CA = calculateCA(student);
-    const Total = calculateTotal(student, CA);
+    const Total = calculateTotal(student);
     const Grade = calculateGrade(Total);
     const Remark = calculateRemarks(Grade);
 
-    student.CA = CA;
     student.Total = Total;
     student.Grade = Grade;
     student.Remark = Remark;

@@ -7,12 +7,7 @@ import ResultForm from "@/components/form/resultform";
 const UpdateStudent = () => {
   const [studentresult, setStudentResult] = useState({
     student: "",
-    FirstTest: "",
-    FirstAss: "",
-    MidTermTest: "",
-    Project: "",
-    SecondAss: "",
-    SecondTest: "",
+    CA: "",
     Exam: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -35,12 +30,7 @@ const UpdateStudent = () => {
       console.log(data);
       setStudentResult({
         student: data.student,
-        FirstTest: data.FirstTest,
-        FirstAss: data.FirstAss,
-        MidTermTest: data.MidTermTest,
-        Project: data.Project,
-        SecondAss: data.SecondAss,
-        SecondTest: data.SecondTest,
+        CA: data.CA,
         Exam: data.Exam,
       });
     };
@@ -64,12 +54,7 @@ const UpdateStudent = () => {
           },
           body: JSON.stringify({
             student: studentresult.student,
-            FirstTest: studentresult.FirstTest,
-            FirstAss: studentresult.FirstAss,
-            MidTermTest: studentresult.MidTermTest,
-            Project: studentresult.Project,
-            SecondAss: studentresult.SecondAss,
-            SecondTest: studentresult.SecondTest,
+            CA: studentresult.CA,
             Exam: studentresult.Exam,
           }),
         }

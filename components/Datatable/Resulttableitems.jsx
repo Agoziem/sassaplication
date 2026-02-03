@@ -59,18 +59,6 @@ const ResultDatatableitems = ({
                 />
               </th>
 
-              <th className="mx-5 p-2">RT</th>
-
-              <th className="mx-5 p-2">FA</th>
-
-              <th className="mx-5 p-2">MDT</th>
-
-              <th className="mx-5 p-2">PRO</th>
-
-              <th className="mx-5 p-2">ST</th>
-
-              <th className="mx-5 p-2">SA</th>
-
               <th className="mx-5 p-2">CA</th>
 
               <th className="mx-5 p-2">Exam</th>
@@ -107,12 +95,6 @@ const ResultDatatableitems = ({
                         </Link>
                       </td>
                       <td className="mx-7 p-2">{item.surname}</td>
-                      <td className="mx-7 p-2">{item.FirstTest}</td>
-                      <td className="mx-7 p-2">{item.FirstAss}</td>
-                      <td className="mx-7 p-2">{item.MidTermTest}</td>
-                      <td className="mx-7 p-2">{item.Project}</td>
-                      <td className="mx-7 p-2">{item.SecondAss}</td>
-                      <td className="mx-7 p-2">{item.SecondTest}</td>
                       <td className="mx-7 p-2">{item.CA}</td>
                       <td className="mx-7 p-2">{item.Exam}</td>
                       <td className="mx-7 p-2">{item.Total}</td>
