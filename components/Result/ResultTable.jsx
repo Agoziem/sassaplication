@@ -3,11 +3,11 @@ import React from "react";
 
 const ResultDetails = ({ result, StudentData, getColorClass,studentClass }) => {
   return (
-    <div className="card p-5">
+    <div className="card p-2 p-md-5">
       <div className="row align-items-center">
         <div className="col-md-3">
           <img
-            src="/images/COG logo.png"
+            src="/images/SASS LOGO.jpeg"
             className="me-3 mb-2 mb-md-0"
             alt="profile"
             height={100}
@@ -59,7 +59,7 @@ const ResultDetails = ({ result, StudentData, getColorClass,studentClass }) => {
       </div>
 
       {/* Result Table */}
-      <div className="p-4">
+      <div className="p-2 p-md-4">
         <h4 className="mt-2 text-center">Termly Result</h4>
         <div className="mt-2 resultCard table-responsive p-2">
           <table className="table table-bordered">
