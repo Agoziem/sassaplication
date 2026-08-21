@@ -1,19 +1,27 @@
+const isMissingScore = (value) =>
+  value === "-" || value === "" || value === null || value === undefined;
+
 // Function to calculate the total score of each student based on the CA and Exam score
 const calculateTotal = (student) => {
-  const ca = student['CA'];
-  const exam = student['Exam'];
-  
-  if (exam === '-' || exam === '' || exam === null || exam === undefined) {
-    return '-';
+  const ca = student["CA"];
+  const exam = student["Exam"];
+
+  if (isMissingScore(exam)) {
+    return "-";
   }
-  
-  if (ca === '-' || ca === '' || ca === null || ca === undefined) {
-    return '-';
-  }
-  
-  const caValue = isNaN(ca) ? 0 : parseInt(ca);
+
   const examValue = isNaN(exam) ? 0 : parseInt(exam);
-  
+
+  if (student.is_exam_only) {
+    return examValue;
+  }
+
+  if (isMissingScore(ca)) {
+    return "-";
+  }
+
+  const caValue = isNaN(ca) ? 0 : parseInt(ca);
+
   return caValue + examValue;
 };
 

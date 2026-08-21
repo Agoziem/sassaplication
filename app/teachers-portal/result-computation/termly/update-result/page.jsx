@@ -9,6 +9,7 @@ const UpdateStudent = () => {
     student: "",
     CA: "",
     Exam: "",
+    is_exam_only: false,
   });
   const [submitting, setSubmitting] = useState(false);
   const router = useRouter();
@@ -32,6 +33,7 @@ const UpdateStudent = () => {
         student: data.student,
         CA: data.CA,
         Exam: data.Exam,
+        is_exam_only: data.is_exam_only || false,
       });
     };
 
@@ -108,6 +110,7 @@ const UpdateStudent = () => {
             setStudentResult={setStudentResult}
             submitting={submitting}
             handleSubmit={updateStudent}
+            is_exam_only={studentresult.is_exam_only}
           />
         </div>
       </div>

@@ -10,6 +10,7 @@ const ResultForm = ({
   setStudentResult,
   submitting,
   handleSubmit,
+  is_exam_only = false,
 }) => {
   const router = useRouter();
   const handleGoBack = () => {
@@ -28,20 +29,27 @@ const ResultForm = ({
         <div className="row mb-3">
           <div className="col-md mx-0 mx-md-3 form-group">
             <label htmlFor="CA">Continuous Assessment (CA)</label>
-            <input
-              type="number"
-              className="form-control"
-              id="CA"
-              name="CA"
-              value={studentresult.CA}
-              onChange={(e) =>
-                setStudentResult({
-                  ...studentresult,
-                  CA: e.target.value,
-                })
-              }
-              placeholder="Enter CA score"
-            />
+            {is_exam_only ? (
+              <div className="form-control bg-light d-flex align-items-center">
+                <span className="badge bg-secondary">N/A</span>
+                <span className="ms-2 text-muted">Exam-only subject</span>
+              </div>
+            ) : (
+              <input
+                type="number"
+                className="form-control"
+                id="CA"
+                name="CA"
+                value={studentresult.CA}
+                onChange={(e) =>
+                  setStudentResult({
+                    ...studentresult,
+                    CA: e.target.value,
+                  })
+                }
+                placeholder="Enter CA score"
+              />
+            )}
           </div>
 
           <div className="col-md mx-0 mx-md-3 form-group">
