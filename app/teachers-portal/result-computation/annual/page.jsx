@@ -114,7 +114,7 @@ const AnnualResultPage = () => {
     const newStatus = !itemToUpdate.is_offering;
     try {
       const response = await fetch(
-        `${DJANGO_URL}/resultapi/updateResult/${itemId}/`,
+        `${DJANGO_URL}/resultapi/updateAnnualResult/${itemId}/`,
         {
           method: "PUT",
           headers: {

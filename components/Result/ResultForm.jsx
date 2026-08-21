@@ -1,5 +1,6 @@
 import React from "react";
 import Alert from "@/components/Alert/Alert";
+import { isThirdTerm } from "@/utils/termutils";
 
 const ResultForm = ({
   resultdetails,
@@ -50,12 +51,12 @@ const ResultForm = ({
             value={resultdetails.term_id}
             onChange={(e) => {
               const selectedTerm = terms.find(
-                (term) => term.id === parseInt(e.target.value)
+                (term) => String(term.id) === String(e.target.value)
               );
               setResultDetails({
                 ...resultdetails,
                 term_id: e.target.value,
-                isAnnual: selectedTerm && selectedTerm.term === "3rd Term",
+                isAnnual: isThirdTerm(selectedTerm?.term),
               });
             }}
           >

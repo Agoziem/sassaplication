@@ -18,6 +18,7 @@ import AnnualResultDetails from "@/components/Result/AnnualTable";
 import AnnualResultSummary from "@/components/Result/AnnualSummary";
 import ResultForm from "@/components/Result/ResultForm";
 import Newsletter from "@/components/Result/Newsletter";
+import { isThirdTerm } from "@/utils/termutils";
 
 const ResultPage = () => {
   const [showResult, setShowResult] = useState(false);
@@ -87,6 +88,18 @@ const ResultPage = () => {
     fetchTerm();
   }, []);
 
+  // Recompute annual flag when terms load or a stored term_id is restored
+  useEffect(() => {
+    if (!terms.length || !resultdetails.term_id) return;
+    const selectedTerm = terms.find(
+      (term) => String(term.id) === String(resultdetails.term_id)
+    );
+    const annual = isThirdTerm(selectedTerm?.term);
+    if (annual !== resultdetails.isAnnual) {
+      setResultDetails((prev) => ({ ...prev, isAnnual: annual }));
+    }
+  }, [terms, resultdetails.term_id]);
+
   // ---------------------------------------
   // Fetch the newsletter for the term
   // ---------------------------------------
@@ -113,12 +126,17 @@ const ResultPage = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setStoredResultDetails(resultdetails);
+    const selectedTerm = terms.find(
+      (term) => String(term.id) === String(resultdetails.term_id)
+    );
+    const annual = isThirdTerm(selectedTerm?.term);
+    const details = { ...resultdetails, isAnnual: annual };
+    setResultDetails(details);
+    setStoredResultDetails(details);
     fetchResults();
 
-    // Fetch annual results only if it's the 3rd Term
-    if (resultdetails.isAnnual) {
-      fetchAnnualResults();
+    if (annual) {
+      fetchAnnualResults(details);
     }
   };
 
@@ -171,7 +189,7 @@ const ResultPage = () => {
   // ---------------------------------------
   // fetch the Student Annual Result
   // ---------------------------------------
-  const fetchAnnualResults = async () => {
+  const fetchAnnualResults = async (details = resultdetails) => {
     setLoadingResults(true);
     try {
       const response = await fetch(
@@ -181,7 +199,7 @@ const ResultPage = () => {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(resultdetails),
+          body: JSON.stringify(details),
         }
       );
       if (response.ok) {
@@ -256,18 +274,27 @@ const ResultPage = () => {
                 />
 
                 {/* Annual Table */}
-                {resultdetails.isAnnual && (
-                  <>
-                    <AnnualResultDetails
-                      Annualresult={Annualresult}
-                      getColorClass={getColorClass}
-                    />
-                    <AnnualResultSummary
-                      Annualresultsummary={Annualresult.annualresultsummary}
-                      getColorClass={getColorClass}
-                    />
-                  </>
-                )}
+                {resultdetails.isAnnual &&
+                  (Annualresult?.annualsubjectresults?.length > 0 ? (
+                    <>
+                      <AnnualResultDetails
+                        Annualresult={Annualresult}
+                        getColorClass={getColorClass}
+                      />
+                      <AnnualResultSummary
+                        Annualresultsummary={Annualresult.annualresultsummary}
+                        getColorClass={getColorClass}
+                      />
+                    </>
+                  ) : (
+                    <div className="card p-4 mt-3">
+                      <h4 className="text-center">Annual Result</h4>
+                      <p className="text-center mt-3 mb-0">
+                        Annual result has not been published yet. Please check
+                        back later.
+                      </p>
+                    </div>
+                  ))}
               </div>
 
               {/* Newsletter */}
